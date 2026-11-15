@@ -16,9 +16,5 @@ DerivedData
 .idea/
 *.hmap
 *.xccheckout
-*.xcworkspace
-!default.xcworkspace
 #CocoaPods
 Pods
-Podfile.lock
-xcschemes
