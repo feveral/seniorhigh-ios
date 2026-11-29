@@ -54,8 +54,7 @@ class DesignatedSearchPageController: UIViewController,UITableViewDataSource, UI
     }
 
     func initialAd() {
-        let bannerView: BannerView = AdManager.buildBannerView(viewController: self)
-        AdManager.addBottomBannerViewToView(view: view, bannerView: bannerView)
+        AdManager.addBottomBanner(to: view, viewController: self, placement: "designated_search")
     }
     
     func initialUI() {

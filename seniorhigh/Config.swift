@@ -34,4 +34,15 @@ struct ApplicationConfig {
     let mainBannerAdId = "ca-app-pub-7439674685628581/4529433104"
     let interstitialAdId = "ca-app-pub-7439674685628581/4580144816"
     let isInteritialAdEnable = false
+    // Hybrid banner: probability (0.0 ~ 1.0) that a banner slot shows a Trip.com
+    // affiliate promo instead of AdMob. Raise toward 1.0 to phase AdMob out.
+    let affiliateBannerRatio = 0.5
+    // Trip.com affiliate tracking params (seniorhigh SID).
+    let tripComAllianceId = "8077147"
+    let tripComSID = "337271999"
+    let tripComSub3 = "D21678421"
+    // Live Trip.com campaigns (see seniorhigh-web/TRIP_PROMOS.md). A feed whose updatedAt is
+    // older than this is ignored and the static promos are shown instead.
+    let tripPromosURL = "https://seniorhigh.memery.app/trip-promos.json"
+    let tripPromosMaxAgeDays = 45
 }

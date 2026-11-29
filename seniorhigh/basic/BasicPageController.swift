@@ -122,8 +122,7 @@ class BasicPageController: UIViewController, UITableViewDataSource, UITableViewD
     }
 
     func initialAd() {
-        let bannerView: BannerView = AdManager.buildBannerView(viewController: self)
-        AdManager.addBottomBannerViewToView(view: view, bannerView: bannerView)
+        AdManager.addBottomBanner(to: view, viewController: self, placement: "basic")
     }
 
     public func presentationController(forPresented presented: UIViewController, presenting: UIViewController?, source: UIViewController) -> UIPresentationController? {

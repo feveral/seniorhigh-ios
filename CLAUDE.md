@@ -67,6 +67,7 @@ seniorhigh/
 - Banner ads and interstitial ads
 - Test device IDs configured in `Config.swift`
 - Ad management through `AdManager` utility class
+- Banners are hybrid AdMob / Trip.com affiliate; live campaigns come from `seniorhigh-web/public/trip-promos.json`, which must be refreshed monthly — see `../seniorhigh-web/TRIP_PROMOS.md` and the root `CLAUDE.md` Monetization section
 
 ## Important Notes
 
