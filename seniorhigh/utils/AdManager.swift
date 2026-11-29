@@ -179,10 +179,12 @@ enum TripComAffiliate {
                      url: "https://tw.trip.com/sale/deals/"),
     ]
 
-    /// A live Trip.com campaign when the feed has valid ones, otherwise a static fallback promo.
+    /// Half the time a live Trip.com campaign (when the feed has valid ones), otherwise a built-in
+    /// flight / hotel promo, so users often land directly on a bookable route or hotel list.
     static func randomPromo() -> TripComPromo {
         let live = TripPromoFeed.activeCampaigns()
-        return (live.isEmpty ? promos : live).randomElement()!
+        let pool = (live.isEmpty || Bool.random()) ? promos : live
+        return pool.randomElement()!
     }
 
     /// Appends affiliate params. trip_sub1 = "seniorhigh_ios_{placement}_{promoId}" for per-slot reporting.
