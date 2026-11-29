@@ -36,7 +36,7 @@ struct ApplicationConfig {
     let isInteritialAdEnable = false
     // Hybrid banner: probability (0.0 ~ 1.0) that a banner slot shows a Trip.com
     // affiliate promo instead of AdMob. Raise toward 1.0 to phase AdMob out.
-    let affiliateBannerRatio = 0.5
+    let affiliateBannerRatio = 1.0
     // Trip.com affiliate tracking params (seniorhigh SID).
     let tripComAllianceId = "8077147"
     let tripComSID = "337271999"
