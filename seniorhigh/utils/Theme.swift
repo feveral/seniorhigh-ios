@@ -27,6 +27,14 @@ enum Theme {
         navigationBar.scrollEdgeAppearance = navAppearance
         navigationBar.compactAppearance = navAppearance
 
+        let tabBar = UITabBar.appearance()
+        tabBar.tintColor = accent
+        tabBar.unselectedItemTintColor = mutedText
+        if #available(iOS 26.0, *) {
+            // iOS 26: keep the system Liquid Glass tab bar; custom backgrounds render as a solid black bar.
+            return
+        }
+
         let tabAppearance = UITabBarAppearance()
         tabAppearance.configureWithTransparentBackground()
         tabAppearance.backgroundEffect = nil
@@ -38,13 +46,10 @@ enum Theme {
         tabAppearance.stackedLayoutAppearance = tabAppearance.inlineLayoutAppearance
         tabAppearance.compactInlineLayoutAppearance = tabAppearance.inlineLayoutAppearance
 
-        let tabBar = UITabBar.appearance()
         tabBar.standardAppearance = tabAppearance
         if #available(iOS 15.0, *) {
             tabBar.scrollEdgeAppearance = tabAppearance
         }
-        tabBar.tintColor = accent
-        tabBar.unselectedItemTintColor = mutedText
     }
 
     @discardableResult

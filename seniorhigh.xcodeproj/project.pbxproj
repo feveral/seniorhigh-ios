@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1663896E81FEF4BE9388B1DB /* PlacementController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 210FDA0E7E5B4527C5E0ACE8 /* PlacementController.swift */; };
 		5D4C52CF2A99983D3F8AF6A6 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13AE343FDA9DF365E23D3A5A /* Theme.swift */; };
 		672529BFD5AC644B732D9C98 /* Pods_seniorhighTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8D9A7E6503C709CCEDA465B4 /* Pods_seniorhighTests.framework */; };
 		76BA9A78F45D3D683EB12A42 /* Pods_seniorhighUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6C651E54A89EE6EC958DCA7 /* Pods_seniorhighUITests.framework */; };
@@ -83,6 +84,7 @@
 		0DE455A5AB9AE9D28F17E5B3 /* SchoolListTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchoolListTableViewCell.swift; sourceTree = "<group>"; };
 		13AE343FDA9DF365E23D3A5A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		13DAA6B82CCE4C1E44E85214 /* Pods-seniorhighTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-seniorhighTests.release.xcconfig"; path = "Target Support Files/Pods-seniorhighTests/Pods-seniorhighTests.release.xcconfig"; sourceTree = "<group>"; };
+		210FDA0E7E5B4527C5E0ACE8 /* PlacementController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PlacementController.swift; sourceTree = "<group>"; };
 		59F55FEAF697D9ABEA539020 /* Pods-seniorhighTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-seniorhighTests.debug.xcconfig"; path = "Target Support Files/Pods-seniorhighTests/Pods-seniorhighTests.debug.xcconfig"; sourceTree = "<group>"; };
 		6D1DF8A26CEE5D3D31935020 /* Pods_seniorhigh.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_seniorhigh.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7E6989277A030F8158E493E6 /* Pods-seniorhigh.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-seniorhigh.debug.xcconfig"; path = "Target Support Files/Pods-seniorhigh/Pods-seniorhigh.debug.xcconfig"; sourceTree = "<group>"; };
@@ -230,6 +232,7 @@
 				B0F963D62305AF3E00C77C66 /* BasicTableStatus.swift */,
 				B0F963D82305B17200C77C66 /* BasicDialog.swift */,
 				B04B7B8C230AD0BB00553B83 /* BasicSearchPageController.swift */,
+				210FDA0E7E5B4527C5E0ACE8 /* PlacementController.swift */,
 			);
 			path = basic;
 			sourceTree = "<group>";
@@ -650,6 +653,7 @@
 				B04B7B8B230A777500553B83 /* DialogPresentationController.swift in Sources */,
 				B0F963C322FF0F2B00C77C66 /* Versioning.swift in Sources */,
 				B04B7B89230A706000553B83 /* SearchTextField.swift in Sources */,
+				1663896E81FEF4BE9388B1DB /* PlacementController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
