@@ -17,6 +17,10 @@ class DesignatedDialog: AlertDialog {
     private var _firstYearGrade = DesignatedGrade()
     private var _secondYearGrade = DesignatedGrade()
     private var _favoriteButton = UIButton(type: .system)
+    // Identity of the dialog: used for the title and the favorite even when the latest year has no row
+    // (e.g. a favorite saved for a department that is no longer listed).
+    private var _school = ""
+    private var _department = ""
 
     init() {
         super.init(nibName: nil, bundle: nil)
@@ -39,6 +43,8 @@ class DesignatedDialog: AlertDialog {
         let firstYearGrade = DesignatedGrade.find(year: firstYear, school: school, department: department)
         let secondYearGrade = DesignatedGrade.find(year: secondYear, school: school, department: department)
         let dialog = DesignatedDialog()
+        dialog._school = school
+        dialog._department = department
         dialog.setFirstYearGrade(grade: firstYearGrade)
         dialog.setSecondYearGrade(grade: secondYearGrade)
         dialog.modalPresentationStyle = UIModalPresentationStyle.custom
@@ -49,10 +55,14 @@ class DesignatedDialog: AlertDialog {
         self._firstYearGrade = grade
         if (!grade.isEmpty) {
             addExamBadge(text: "分科")
-            addTitleLabel(grade: grade)
+            addTitleLabel(school: _school, department: _department)
             addYearLabel(grade: grade)
             addSubjectWeightsLabel(grade: grade)
             addGradePeopleLabel(grade: grade)
+        } else {
+            addExamBadge(text: "分科")
+            addTitleLabel(school: _school, department: _department)
+            addMissingYearLabel()
         }
     }
     
@@ -66,9 +76,18 @@ class DesignatedDialog: AlertDialog {
         addFavoriteButton()
     }
     
-    private func addTitleLabel(grade: DesignatedGrade) {
+    private func addMissingYearLabel() {
+        let label = UILabel()
+        label.text = "\(Config.Application.designatedFirstYear) 年度無此校系資料"
+        label.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        label.textColor = Theme.mutedText
+        label.numberOfLines = 0
+        _containerStackView.addArrangedSubview(label)
+    }
+
+    private func addTitleLabel(school: String, department: String) {
         let title = UILabel()
-        title.text = "\(grade.school) \(grade.department)"
+        title.text = "\(school) \(department)"
         title.textColor = .white
         title.font = UIFont.systemFont(ofSize: 21, weight: .semibold)
         title.numberOfLines = 0
@@ -157,7 +176,7 @@ class DesignatedDialog: AlertDialog {
     }
     
     func refreshFavoriteStatus() {
-        let isExist = Favorite.isFavoriteExist(favorite: Favorite(examine: Config.Text.DESIGNATED, school: _firstYearGrade.school, department: _firstYearGrade.department))
+        let isExist = Favorite.isFavoriteExist(favorite: Favorite(examine: Config.Text.DESIGNATED, school: _school, department: _department))
         if (isExist) {
             _favoriteButton.setImage(UIImage(named: "ic_favorite")?.withRenderingMode(.alwaysTemplate), for: .normal)
         } else {
@@ -166,7 +185,7 @@ class DesignatedDialog: AlertDialog {
     }
     
     @objc func favoriteButtonClicked() {
-        Favorite.saveOrDelete(favorite: Favorite(examine: Config.Text.DESIGNATED, school: _firstYearGrade.school, department: _firstYearGrade.department))
+        Favorite.saveOrDelete(favorite: Favorite(examine: Config.Text.DESIGNATED, school: _school, department: _department))
         refreshFavoriteStatus()
     }
     

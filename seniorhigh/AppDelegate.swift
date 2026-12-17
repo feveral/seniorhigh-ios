@@ -12,29 +12,20 @@ import GoogleMobileAds
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
-
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         Thread.sleep(forTimeInterval: 1.0)
         MobileAds.shared.start(completionHandler: nil)
         Theme.installAppearance()
-        enforceLightInterfaceStyle()
         return true
     }
 
-    private func enforceLightInterfaceStyle() {
-        if #available(iOS 13.0, *) {
-            // The UI is a fixed dark theme. Before iOS 26 the app has always forced light mode;
-            // on iOS 26 force dark so Liquid Glass bars render dark and the status bar text is white.
-            var style: UIUserInterfaceStyle = .light
-            if #available(iOS 26.0, *) { style = .dark }
-            window?.overrideUserInterfaceStyle = style
-            UIApplication.shared.connectedScenes
-                .compactMap { $0 as? UIWindowScene }
-                .flatMap { $0.windows }
-                .forEach { $0.overrideUserInterfaceStyle = style }
-        }
+    // iOS 27 terminates apps that have not adopted the UIScene life cycle
+    // (_UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption), so the window lives in SceneDelegate.
+    func application(_ application: UIApplication,
+                     configurationForConnecting connectingSceneSession: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
     }
 
     func applicationWillResignActive(_ application: UIApplication) {
@@ -60,4 +51,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
 
+}
+
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
+    // Created from Main.storyboard (UISceneStoryboardFile in Info.plist).
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        // The UI is a fixed dark theme. Before iOS 26 the app has always forced light mode;
+        // on iOS 26+ force dark so Liquid Glass bars render dark and the status bar text is white.
+        var style: UIUserInterfaceStyle = .light
+        if #available(iOS 26.0, *) { style = .dark }
+        window?.overrideUserInterfaceStyle = style
+        windowScene.windows.forEach { $0.overrideUserInterfaceStyle = style }
+    }
 }
